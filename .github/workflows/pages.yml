@@ -34,12 +34,11 @@ jobs:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
         shell: bash
         run: |
-          mkdir -p _site/assets/editorial _site/.well-known
+          mkdir -p _site/assets/editorial
           cp index.html 404.html robots.txt video.css video.mp4 _site/
           cp -R ace bi gays israel lesbians nb pan trans _site/
           cp assets/site.css _site/assets/
           cp assets/editorial/{display.ttf,italic.ttf,OFL-Barlow.txt,OFL-Cormorant.txt} _site/assets/editorial/
-          cp .well-known/security.txt _site/.well-known/
 
           for page in _site/index.html _site/{ace,bi,gays,lesbians,nb,pan,trans}/index.html; do
             sed "s|https://wearegays.net/|$SITE_URL/|g" "$page" > "$page.tmp"

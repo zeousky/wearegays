@@ -10,5 +10,4 @@ COPY nb/ /usr/share/nginx/html/nb/
 COPY pan/ /usr/share/nginx/html/pan/
 COPY trans/ /usr/share/nginx/html/trans/
 COPY assets /usr/share/nginx/html/assets
-COPY .well-known /usr/share/nginx/html/.well-known
 EXPOSE 80
